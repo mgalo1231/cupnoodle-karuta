@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カップ麺かるた</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 固定边框 -->
+    <div class="fixed-border"></div>
+    
+    <!-- 第一页：カップ麺 + 競技かるた = ? -->
+    <section class="page page-1" id="page1">
+        <div class="container">
+            <div class="equation-container">
+                <div class="element cup-noodle" data-delay="0">
+                    <div class="text">カップ麺</div>
+                    <div class="image">
+                        <img src="images/cupnoodle.png" alt="カップ麺">
+                    </div>
+                </div>
+                
+                <div class="element plus-sign" data-delay="1000">
+                    <span>+</span>
+                </div>
+                
+                <div class="element karuta" data-delay="2000">
+                    <div class="text">競技かるた</div>
+                    <div class="image">
+                        <img src="images/karuta.png" alt="競技かるた">
+                    </div>
+                </div>
+                
+                <div class="element equals-sign" data-delay="3000">
+                    <span>=</span>
+                </div>
+                
+                <div class="element question-mark" data-delay="4000">
+                    <span>?</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二页：カップ麺かるた やりたくない？ -->
+    <section class="page page-2" id="page2">
+        <div class="container">
+            <div class="content-container">
+                <div class="left-text" data-delay="2000">
+                    <span class="vertical-text">やりたくない？</span>
+                </div>
+                
+                <div class="center-image" data-delay="0">
+                    <img src="images/handcup.png" alt="カップ麺かるた">
+                </div>
+                
+                <div class="right-text" data-delay="1000">
+                    <span class="vertical-text">カップ麺かるた</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三页开始：规则介绍 -->
+    <section class="page page-3" id="page3">
+        <div class="container">
+            <div class="rules-container">
+                <h2 class="rules-title">〜カップ麺かるたのあそび方〜</h2>
+                
+                <div class="rule-content">
+                    <div class="rule-image">
+                        <img src="https://via.placeholder.com/300x200/E1D9CC/000000?text=Step+1" alt="ステップ1">
+                    </div>
+                    
+                    <div class="rule-text">
+                        <h3>①使用するのは10~15杯のカップ麺</h3>
+                        <p>各選手の前に10~15杯のカップ麺を並べます。カップのフタには下の句が書かれており、カップの底にも同じ下の句が記されています。試合前にお湯を注ぎ、この時間が暗記の時間となります。量は2~3日程度で食べきれるように調整されています。</p>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="nav-btn prev-btn" onclick="changeStep(-1)">←</button>
+                    <span class="step-indicator">1 / 6</span>
+                    <button class="nav-btn next-btn" onclick="changeStep(1)">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四页：目标用户介绍 -->
+    <section class="page page-4" id="page4">
+        <div class="container">
+            <div class="target-user-container">
+                <h2 class="page-title">〜カップ麺かるたを楽しむのはこんな人〜</h2>
+                
+                <div class="user-profile">
+                    <div class="profile-image">
+                        <img src="images/satou.jpg" alt="佐藤光さん">
+                        <button class="action-button" onclick="handleWantToTry()">私もやりたい！</button>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="info-section">
+                            <div class="info-item">
+                                <span class="label">名前</span>
+                                <span class="value">佐藤光（さとうひかる）</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">年齢</span>
+                                <span class="value">19歳</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">性別</span>
+                                <span class="value">女性</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">居住地</span>
+                                <span class="value">京都市（大学の近くのワンルーム）</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">職業</span>
+                                <span class="value">大学1年生（文学部・和歌研究ゼミ志望）</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-columns">
+                            <div class="info-column">
+                                <div class="info-section">
+                                    <h3>趣味・関心</h3>
+                                    <div class="info-list">
+                                        <div class="list-item">競技かるた（大学のかるた会所属）</div>
+                                        <div class="list-item">百人一首の暗唱、和歌にまつわる小旅行</div>
+                                        <div class="list-item">SNSで練習風景や推し札紹介を発信</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-section">
+                                    <h3>ライフスタイル</h3>
+                                    <div class="info-list">
+                                        <div class="list-item">授業・練習で忙しく自炊は少ない</div>
+                                        <div class="list-item">試合や練習の合間にカップ麺を常備</div>
+                                        <div class="list-item">勉強も部活も本気で取り組むストイックタイプ</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-column">
+                                <div class="info-section">
+                                    <h3>価値観・ニーズ</h3>
+                                    <div class="info-list">
+                                        <div class="list-item">「速く・熱く・集中できる」を好む</div>
+                                        <div class="list-item">好きな競技かるたの世界観とリンクした商品に惹かれる</div>
+                                        <div class="list-item">食事よりも演出・気持ちを高める要素を重視</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-section">
+                                    <h3>カップ麺に求めること</h3>
+                                    <div class="info-list">
+                                        <div class="list-item">試合前でも重くない"速攻系"麺</div>
+                                        <div class="list-item">「勝負」「集中」と結びつくデザイン</div>
+                                        <div class="list-item">SNSで投稿したくなるユニークさ</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 购买弹窗 -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>カップ麺かるた 商品購入</h3>
+                <button class="close-button" onclick="closePurchaseModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="product-image">
+                    <img src="images/hako.png" alt="カップ麺かるた商品">
+                </div>
+                
+                <div class="product-info">
+                    <h4>カップ麺かるた セット</h4>
+                    <p class="product-description">
+                        競技かるたとカップ麺を融合した全く新しいエンターテイメント！<br>
+                        記憶力、判断力、そして食欲を鍛える究極の競技セットです。
+                    </p>
+                    
+                    <div class="product-details">
+                        <div class="detail-item">
+                            <span class="label">内容物：</span>
+                            <span class="value">カップ麺18個、かるた札、ルールブック</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">価格：</span>
+                            <span class="value price">¥2,980</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">送料：</span>
+                            <span class="value">全国無料</span>
+                        </div>
+                    </div>
+                    
+                    <div class="purchase-options">
+                        <button class="purchase-btn primary" onclick="handlePurchase()">
+                            今すぐ購入
+                        </button>
+                        <button class="purchase-btn secondary" onclick="addToCart()">
+                            カートに追加
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
